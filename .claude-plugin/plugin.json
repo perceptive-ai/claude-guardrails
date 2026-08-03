@@ -1,0 +1,8 @@
+{
+  "name": "guardrails",
+  "version": "1.0.0",
+  "description": "Opinionated TypeScript/Next.js engineering guardrails: always-on rules, an AST enforcement hook, and review/planning/exploration agents.",
+  "author": {
+    "name": "Perceptive"
+  }
+}

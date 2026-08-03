@@ -1,0 +1,14 @@
+{
+  "name": "claude-guardrails",
+  "description": "Perceptive's engineering guardrails for Claude Code: always-on rules, AST enforcement hook, and review/planning/exploration agents.",
+  "owner": {
+    "name": "Perceptive"
+  },
+  "plugins": [
+    {
+      "name": "guardrails",
+      "source": "./",
+      "description": "Opinionated TypeScript/Next.js engineering guardrails: always-on rules, an AST enforcement hook, and review/planning/exploration agents."
+    }
+  ]
+}

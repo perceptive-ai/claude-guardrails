@@ -1,0 +1,11 @@
+{
+  "name": "claude-guardrails",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check-sacred-rules.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
