@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
-# SessionStart hook: print every rules file to stdout so Claude Code injects
-# the full ruleset into session context.
+# SessionStart hook: print rules files to stdout so Claude Code injects them
+# into session context. General rules always load. Rules scoped with `paths:`
+# frontmatter are TypeScript project rules and only load inside one.
 set -euo pipefail
 
 root="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+project="${CLAUDE_PROJECT_DIR:-$PWD}"
 
-cat "$root"/rules/*.md 2>/dev/null || true
+for rule in "$root"/rules/*.md; do
+  if [ "$(head -n 1 "$rule")" = "---" ] && [ ! -f "$project/tsconfig.json" ]; then
+    continue
+  fi
+  cat "$rule"
+done
