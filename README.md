@@ -1,6 +1,6 @@
 # claude-guardrails
 
-Engineering guardrails for [Claude Code](https://code.claude.com), packaged as an installable plugin. Install it and every session gets an opinionated TypeScript/Next.js ruleset injected into context, an AST-based hook that blocks rule violations the moment a file is written, and three support agents for reviewing, planning, and exploring code.
+Engineering guardrails for [Claude Code](https://code.claude.com), packaged as an installable plugin. Install it and every session gets an opinionated TypeScript/Next.js ruleset injected into context, an AST-based hook that blocks rule violations the moment a file is written, and a review agent.
 
 ## What gets enforced
 
@@ -22,8 +22,6 @@ The plugin works in three layers:
    Violations are fed straight back to Claude, which self-corrects before moving on. The hook also formats the file with your project's Prettier if it finds one.
 
 3. **Review agent (on demand).** A `code-reviewer` agent reviews diffs against the full ruleset plus general correctness, focusing on what the AST hook cannot catch (naming, API shape, test quality, race conditions).
-
-Also included: a `planner` agent that produces step-by-step implementation plans following the rules, and a cheap `explorer` agent for read-only codebase searches.
 
 ## Install
 
