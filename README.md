@@ -6,7 +6,7 @@ Engineering guardrails for [Claude Code](https://code.claude.com), packaged as a
 
 The plugin works in three layers:
 
-1. **Prompt rules (always on).** At session start, every file in `rules/` is injected into Claude's context. These cover project setup, file organisation, TypeScript conventions, API design, database access, error handling, testing, UI styling, DevOps, and a set of non-negotiable "sacred rules" (one function per file, one `await` per `try/catch`, default exports, no barrel imports, explicit return types, and more).
+1. **Prompt rules (at session start).** The general rules in `rules/` (agent behaviour, git, project setup, DevOps, sacred rules) are injected into Claude's context in every session. Rules scoped with `paths:` frontmatter are injected only when the project has a `tsconfig.json`. Together they cover project setup, file organisation, TypeScript conventions, API design, database access, error handling, testing, UI styling, DevOps, and a set of non-negotiable "sacred rules" (one function per file, one `await` per `try/catch`, default exports, no barrel imports, explicit return types, and more).
 
 2. **AST enforcement (on every edit).** After each `Write` or `Edit` of a `.ts`/`.tsx` file, a hook parses the result with the TypeScript compiler API and checks the mechanically-verifiable sacred rules:
 
